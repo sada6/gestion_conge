@@ -1,0 +1,212 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.breadcrumb-title {
+  font-size: 20px;
+}
+
+/* Layout côte à côte */
+.config-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+/* ================================
+   FORMULAIRE GAUCHE
+================================ */
+.form-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  width: 300px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  color: #333;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.form-input:focus {
+  border-color: #00AEEF;
+}
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #00AEEF;
+  cursor: pointer;
+}
+
+/* Boutons */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-enregistrer {
+  background-color: #000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-enregistrer:hover {
+  background-color: #0f2a45;
+}
+
+.btn-annuler {
+  background-color: #ffffff;
+  color: #333;
+  border: 1.5px solid #adb5bd;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-annuler:hover {
+  background-color: #f1f5f9;
+  border-color: #888;
+}
+
+/* ================================
+   LISTE DES ANNÉES DROITE
+================================ */
+.annees-card {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.annees-header {
+  background-color: #e2e8f0;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.annees-body {
+  padding: 0;
+}
+
+.annee-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 2px solid #2d2e30;
+  gap: 16px;
+  transition: background 0.15s;
+}
+
+.annee-row:last-child {
+  border-bottom: none;
+}
+
+.annee-row:hover {
+  background-color: #f8fafc;
+}
+
+.annee-date {
+  font-size: 15px;
+  color: #333;
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.annee-statut {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.annee-statut.en-cours {
+  color: #333;
+}
+
+.annee-statut.passe {
+  color: #888;
+}
+
+.btn-delete {
+  all: unset;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn-delete:hover {
+  opacity: 0.7;
+  transform: scale(1.15);
+}
+
+.page{
+  top: 40px;
+  left: 40px;
+}

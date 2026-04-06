@@ -1,1 +1,60 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* styles.css */
+@import "../node_modules/ngx-toastr/toastr.css";
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+.fSideBar{
+    background: #000000;
+}
+
+.bg-Sidebar{
+    background: #00AEEF;
+}
+
+.txt-link{
+    color: #00AEEF;
+}
+
+.bg-ttab{
+    background: #E2E8F0;
+}
+
+.txt-standard{
+    color: #334155;
+}
+.bg-rouge{
+    background: #FF0000;
+}
+
+.icone-vert{
+    color: #089A51;
+}
+
+.bg-projet{
+    background: #EDF8FA;
+}
+
+.notif-bg{
+    background: #1C4825;
+}
+
+.bg-blanc{
+    background: #FFFF;
+}
+
+.txt-blanc{
+    color: #FFFF;
+}
+
+
+
+
+
+
+
+
+

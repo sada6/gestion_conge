@@ -1,0 +1,41 @@
+<div class="pad h-100 w-100 bg-projet row justify-content-center align-items-center">
+    <div class="login col-12 col-md-4 col-sm-6 col-xl-4 bg-blanc h-75 d-flex flex-column align-items-center">
+        <img [src]="'img/logo2.PNG'" height="120px"  alt="">
+        <h3  class="txt-standard login-txt">Connexion</h3>
+        <form [formGroup]="loginFormGroup" class="input-group d-flex flex-column">
+            <div>
+                <div class="l-input-group  d-flex flex-row ">
+                    <div class="l-icon bg-ttab"><i class="bi bi-person fs-5"></i></div>
+                    <div class="l-input " [formGroup]="loginFormGroup">
+                        <input type="texte" name="username" placeholder="Nom d'utilisateur" formControlName="username" id="username">
+                    </div>
+                </div>
+                @if(loginFormGroup.controls['username'].invalid && loginFormGroup.controls['username'].touched){
+                    <small class="text-danger">
+                        le nom d'utilsiateur est obligatoire
+                    </small>
+                }
+            </div>
+            <div>
+                <div class="l-input-group  d-flex flex-row ">
+                    <div class="l-icon bg-ttab"><i class="bi bi-lock fs-5"></i></div>
+                    <div class="l-input " [formGroup]="loginFormGroup">
+                        <input type="password" name="password" placeholder="Mot de passe" formControlName="password" id="password">
+                    </div>
+                </div>
+                @if(loginFormGroup.controls['password'].invalid && loginFormGroup.controls['password'].touched){
+                    <small class="text-danger">
+                        le mot de passe est obligatoire
+                    </small>
+                }
+            </div>
+            <div class="d-flex flex-column l-btn">
+                <button class="btnt mb-2" (click)="seConnecter()" >Se connecter</button>
+                <small class="text-danger">{{alerte}}</small>
+            </div>
+            <button class="btnt-ligh " >Fermer</button>
+        </form>
+        
+    </div>
+    
+</div>

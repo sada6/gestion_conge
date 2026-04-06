@@ -1,0 +1,318 @@
+/* Layout général identique à accueil */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Breadcrumb */
+.breadcrumb-title {
+  font-size: 20px;
+}
+
+.txt-link {
+  color: #00AEEF;
+}
+
+.txt-muted {
+  color: #555;
+}
+
+/* Bouton Ajouter */
+.btn-ajouter {
+  background-color: #1a2b4a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.2s;
+}
+
+.btn-ajouter:hover {
+  background-color: #243a63;
+  color: #ffffff;
+}
+
+/* Barre de recherche */
+.search-bar-row {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 10px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  color: #888;
+  font-size: 15px;
+}
+
+.search-input {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 7px 12px 7px 32px;
+  font-size: 15px;
+  width: 260px;
+  outline: none;
+  transition: border 0.2s;
+  background: #f8fafc;
+}
+
+.search-input:focus {
+  border-color: #00AEEF;
+  background: #fff;
+}
+
+/* Trier */
+.trier-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.trier-select {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 28px 6px 12px;
+  font-size: 15px;
+  background: #f8fafc;
+  outline: none;
+  cursor: pointer;
+  appearance: auto;
+}
+
+/* Tableau */
+.tbs {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.tab {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+thead {
+  background-color: #E2E8F0;
+  flex-shrink: 0;
+}
+
+thead th {
+  padding: 12px 15px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Scroll body */
+.scroll-body {
+  display: block;
+  overflow-y: auto;
+  max-height: calc(100vh - 280px); /* ajuste ce chiffre selon ta topbar + header */
+  width: 100%;
+}
+.scroll-body tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.scroll-body table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+tbody td {
+  height: 44px;
+  padding: 0 15px;
+  font-size: 18px;
+  border-bottom: 2px solid #2d2e30 !important;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* Largeurs colonnes synchronisées */
+.tab th:nth-child(1), .scroll-body td:nth-child(1) { width: 130px; }
+.tab th:nth-child(2), .scroll-body td:nth-child(2) { width: 230px; }
+.tab th:nth-child(3), .scroll-body td:nth-child(3) { width: 180px; }
+.tab th:nth-child(4), .scroll-body td:nth-child(4) { width: auto; }
+.tab th:nth-child(5), .scroll-body td:nth-child(5) { width: auto }
+
+
+
+/* Boutons actions */
+.actions-tdc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+}
+
+.btn-action {
+  all: unset;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn-action:hover {
+  opacity: 0.75;
+  transform: scale(1.15);
+}
+
+.btn-action.edit {
+  color: #16a34a;
+}
+
+.btn-action.delete {
+  color: #dc2626;
+}
+
+/* Scrollbar discrète */
+.scroll-body::-webkit-scrollbar {
+  width: 5px;
+}
+.scroll-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.page{
+  top: 40px;
+  left: 40px;
+}
+
+.btn-add{
+  top: 21px;
+  right: 40px;
+  font-size: 18px;
+  padding: 5px 25px;
+  background-color: black;
+}
+
+
+
+
+/* Breadcrumb */
+.breadcrumb-title {
+  font-size: 20px;
+}
+
+/* Carte formulaire centrée */
+.form-card {
+    position: relative;
+    overflow: hidden;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 40px 50px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* Groupe champ */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #333;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #00AEEF;
+}
+
+.form-input::placeholder {
+  color: #adb5bd;
+}
+
+/* Boutons */
+.form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn-enregistrer {
+  background-color: #000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-enregistrer:hover {
+  background-color: #0f2a45;
+}
+
+.btn-annuler {
+  background-color: #ffffff;
+  color: #333;
+  border: 1.5px solid #adb5bd;
+  border-radius: 8px;
+  padding: 10px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-annuler:hover {
+  background-color: #f1f5f9;
+  border-color: #888;
+}

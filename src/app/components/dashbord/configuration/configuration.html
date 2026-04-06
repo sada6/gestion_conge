@@ -1,0 +1,105 @@
+<div class="page-wrapper">
+
+  <!-- BREADCRUMB -->
+    <div class=" mb-3">
+        <h4 class=" mb-0 position-absolute page">
+            <span class="txt-link">Accueil</span>
+            <span class="txt-link"> &gt; </span>
+            <span class="txt-link">Configuration</span>
+        </h4>
+  </div>
+  <!-- CONTENU : formulaire gauche + liste droite -->
+  <div class="config-layout">
+
+    <!-- FORMULAIRE NOUVELLE ANNÉE -->
+    <form class="form-card" [formGroup]="anneeForm" (ngSubmit)="saveAnnee()">
+      <h5 class="form-title txt-link">Nouvelle Année</h5>
+
+      <div class="form-group">
+        <label class="form-label">Date début</label>
+        <input
+          type="date"
+          class="form-input"
+          formControlName="date_debut" id="date_debut"
+        />
+          @if(anneeForm.controls['date_debut'].invalid && anneeForm.controls['date_debut'].touched){
+            <small class="text-danger">
+                la date de début est obligatoire
+            </small>
+          }
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Date Fin</label>
+        <input
+          type="date"
+          class="form-input"
+          formControlName="date_fin" id="date_fin"
+        />
+            @if(anneeForm.controls['date_fin'].invalid && anneeForm.controls['date_fin'].touched){
+              <small class="text-danger">
+                  la date de fin est obligatoire
+              </small>
+            }
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            formControlName="statut" id="statut"
+          />
+          <span>J'accepte toutes les modifications liée à l'année</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-enregistrer">Enregistrer</button>
+        <button class="btn-annuler" (click)="annuler()">Annuler</button>
+      </div>
+    </form>
+
+    <!-- LISTE DES ANNÉES -->
+    <div class="annees-card">
+      <div class="annees-header">
+        <span>Liste des années</span>
+      </div>
+
+      <div class="annees-body">
+        @for (annee of annees; track annee.id) {
+            <div class="annee-row">
+                <span class="annee-date">{{ annee.date_debut | date:'dd/MM/yyyy'}}</span>
+                <span class="annee-statut" [class.en-cours]="annee.statut === 'En cours'" [class.passe]="annee.statut === 'Passé'">
+                {{ annee.statut }}
+                </span>
+                <button class="btn-delete"
+                data-bs-toggle="modal"
+                [attr.data-bs-target]="'#modal-' + annee.id">
+                <i class="bi bi-trash text-danger" (click)="selectAnnee(annee)"></i>
+                </button>
+            </div>
+
+            <!-- Modal avec id unique par année -->
+            <div class="modal fade" [id]="'modal-' + annee.id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                    Voulez-vous vraiment supprimer cette année ? <strong>{{ annee.date_debut | date:'dd/MM/yyyy'}}</strong>
+                    </div>
+                    <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" (click)="removeFocus($event)">Annuler</button>
+                    <button type="button" class="btn btn-danger"
+                        (click)="deleteAnnee()">
+                        Supprimer
+                    </button>
+                    </div>
+                </div>
+                </div>
+            </div>
+            }
+      </div>
+    </div>
+
+  </div>
+
+</div>

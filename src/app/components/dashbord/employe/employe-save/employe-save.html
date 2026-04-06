@@ -1,0 +1,90 @@
+<div class="page-wrapper">
+
+  <!-- BREADCRUMB -->
+
+
+     <div class="mb-3">
+      <h4 class=" mb-0 position-absolute page">
+        <span class="txt-link">Accueil</span>
+        <span class="txt-link"> &gt; </span>
+        <span class="txt-link" >Employé</span>
+        <span class="txt-link"> &gt; </span>
+        <span class="txt-link ">Enregistrement</span>
+      </h4>
+   </div>
+
+  <!-- FORMULAIRE -->
+  <form class="form-card" [formGroup]="employeForm" (ngSubmit)="saveEmploye()">
+
+    <!-- Matricule -->
+    <div class="form-group">
+      <label class="form-label">Matricule</label>
+      <input
+        type="text"
+        class="form-input"
+        placeholder="Entrer le matricule"
+        formControlName="matricule" id="matricule"
+      />
+      @if(employeForm.controls['matricule'].invalid && employeForm.controls['matricule'].touched){
+          <small class="text-danger">
+              le matricule est obligatoire
+          </small>
+      }
+    </div>
+    <!-- Nom -->
+    <div class="form-group">
+      <label class="form-label">Nom</label>
+      <input
+        type="text"
+        class="form-input"
+        placeholder="Entrer le nom"
+        formControlName="nom" id="nom"
+      />
+      @if(employeForm.controls['nom'].invalid && employeForm.controls['nom'].touched){
+          <small class="text-danger">
+              le nom est obligatoire
+          </small>
+      }
+    </div>
+
+    <!-- Prénom -->
+    <div class="form-group" >
+      <label class="form-label">Prénom</label>
+      <input
+        type="text"
+        class="form-input"
+        placeholder="Entrer le prénom"
+        formControlName="prenom" id="prenom"
+      />
+      @if(employeForm.controls['prenom'].invalid && employeForm.controls['prenom'].touched){
+          <small class="text-danger">
+              le prénom est obligatoire
+          </small>
+      }
+    </div>
+
+    <!-- Fonction -->
+    <div class="form-group">
+      <label class="form-label">Fonction</label>
+      <input
+        type="text"
+        class="form-input"
+        placeholder="Entrer la fonction"
+        formControlName="fonction" id="fonction"
+      />
+      @if(employeForm.controls['fonction'].invalid && employeForm.controls['fonction'].touched){
+          <small class="text-danger">
+              la fonction est obligatoire
+          </small>
+      }
+    </div>
+
+    <!-- BOUTONS -->
+    <div class="form-actions">
+      <button class="btn-enregistrer">Enregistrer</button>
+      <button class="btn-annuler" type="button" routerLink="/employe/employeListe">Annuler</button>
+    </div>
+
+  </form>
+
+</div>

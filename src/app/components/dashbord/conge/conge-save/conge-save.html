@@ -1,0 +1,113 @@
+<div class="page-wrapper">
+
+  <!-- BREADCRUMB -->
+   <div class="mb-3">
+      <h4 class=" mb-0 position-absolute page">
+        <span class="txt-link">Accueil</span>
+        <span class="txt-link"> &gt; </span>
+        <span class="txt-link">Congé</span>
+        <span class="txt-link"> &gt; </span>
+        <span class="txt-link">Enregistrement</span>
+      </h4>
+   </div> 
+  <!-- FORMULAIRE -->
+  <form class="form-card" [formGroup]="congeForm">
+
+    <!-- Matricule -->
+    <div class="form-group">
+      <label class="form-label">Matricule</label>
+      <div class="matricule-row">
+        <input
+          type="text"
+          class="form-input"
+          placeholder="Entrer le matricule" name="matricule"
+          formControlName="matricule" id="matricule"
+          (keyup.enter)="rechercherEmploye(congeForm.value.matricule, $event)"
+        />
+        <div class="employe-info" [class.found]="employeTrouve">
+          @if (employeTrouve) {
+            <span class="employe-nom">{{ employeTrouve.prenom }} {{ employeTrouve.nom }}</span>
+            <span class="statut-badge">{{employeTrouve.statut}}</span>
+          } @else {
+            <span class="employe-vide">—</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Type de congé + Nombre de jours -->
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Type de congé</label>
+        <div class="select-wrapper">
+          <select class="form-input form-select" formControlName="typec" id="typec" (change)="onTypeCChange()">
+            <option value="">--Sélectionner un type--</option>
+            <option value="obligatoire">Obligatoire</option>
+            <option value="mariage">Mariage</option>
+            <option value="maladie">Maladie</option>
+            <option value="maternite">Maternité</option>
+            <option value="autre">Autre</option>
+          </select> 
+          @if (nbjourRestant) {
+            <span class="text-info">
+              il reste {{ nbjourRestant }} jour(s) de congé
+            </span>
+          }
+          @if(congeForm.controls['typec'].invalid && congeForm.controls['typec'].touched){
+            <small class="text-danger">
+                le type de congé est obligatoire
+            </small>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nombre de jour</label>
+        <input formControlName="nbjourc" id="nbjourc"
+          type="number"
+          class="form-input"
+          placeholder="Entrer le nombre"
+          
+          min="1"
+        />
+        @if(congeForm.controls['nbjourc'].invalid && congeForm.controls['nbjourc'].touched){
+            <small class="text-danger">
+                le nombre de jours est obligatoire
+            </small>
+          }
+      </div>
+    </div>
+
+    <!-- Date debut + Checkbox -->
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date debut</label>
+        <input formControlName="date_debutc" id="date_debutc"
+          type="date"
+          class="form-input form-date"
+          
+        />
+          @if(congeForm.controls['date_debutc'].invalid && congeForm.controls['date_debutc'].touched){
+            <small class="text-danger">
+                la date de début est obligatoire
+            </small>
+          }
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox"  />
+          <span>Imprimer l'attestation de congé</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- BOUTONS -->
+    <div class="form-actions">
+      <button class="btn-enregistrer" type="button" (click)="enregistrer()">Enregistrer</button>
+      <button class="btn-annuler" type="button" routerLink="/conge/congeListe">Annuler</button>
+    </div>
+
+  </form>
+
+</div>

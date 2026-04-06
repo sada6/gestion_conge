@@ -1,0 +1,153 @@
+<div class="page-wrapper">
+
+  <!-- EN-TÊTE -->
+  <div class=" mb-3">
+    <h4 class=" mb-0 position-absolute page">
+      <span class="txt-link">Accueil</span>
+      <span class="txt-link"> &gt; </span>
+      <span class="txt-link">Congé Obligatoire</span>
+    </h4>
+    <button class="btn btn-ajouter btn-add position-absolute" routerLink="/congeObligatoire/congeObliSave">
+      <i class="bi bi-plus me-1"></i> Ajouter
+    </button>
+  </div>
+
+  <!-- BARRE RECHERCHE + FILTRE -->
+  <div class="d-flex justify-content-between align-items-center mb-3 search-bar-row">
+    <div class="search-wrapper">
+      <i class="bi bi-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Recherche" [(ngModel)]="searchTerm" />
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="trier-label">Trier</span>
+      <select class="trier-select" [(ngModel)]="selectedFilter">
+        <option>Tout</option>
+        <option>En congé</option>
+        <option>En service</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="tbs">
+
+    <!-- Header fixe -->
+    <table class="tab">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>Année</th>
+          <th>Nb jour</th>
+          <th>Nb restant</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+    </table>
+
+    <!-- Body scrollable -->
+    <div class="scroll-body">
+      <table>
+        <tbody>
+          @for (congeobli of congeOblis | FilterEmployePipePipe:searchTerm:selectedFilter; track congeobli.id) {
+            <tr>
+              <td>{{ congeobli.matricule }}</td>
+              <td>{{ congeobli.prenom }}</td>
+              <td>{{ congeobli.nom }}</td>
+              <td>{{ congeobli.date_debut | date:'yyyy' }}</td>
+              <td>{{ congeobli.nbjour }}</td>
+              <td>{{ congeobli.nbjour_restant }}</td>
+              <td >
+                <div class="actions-tdc">
+                  <button class="btn-action edit" title="Modifier" data-bs-toggle="modal"
+                [attr.data-bs-target]="'#modalModif-' + congeobli.id" (click)="openEditModal(congeobli)">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn-action delete" title="Supprimer" data-bs-toggle="modal"
+                [attr.data-bs-target]="'#modal-' + congeobli.id" (click)="selectCongeObli(congeobli)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+
+              </td>
+            </tr>
+
+            <!-- Modal modification de l'employé -->
+            <div class="modal fade" [id]="'modalModif-' + congeobli.id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                    <h5 class="mb-3">Modifier le congé obligation de <strong>{{congeobli.matricule}}</strong></h5>
+                    <!-- FORMULAIRE -->
+                    <form class="form-card" [formGroup]="congeObliForm" (ngSubmit)="updateCongeObli()">
+                      <!-- Nombre de jour -->
+                      <div class="form-group">
+                        <label class="form-label">Nb jour</label>
+                        <input
+                          type="number"
+                          class="form-input"
+                          formControlName="nbJour" id="nbJour"
+                          placeholder="Entrer le nombre"
+                        />
+                        @if(congeObliForm.controls['nbJour'].invalid && congeObliForm.controls['nbJour'].touched){
+                            <small class="text-danger">
+                                le nombre de jours est obligatoire
+                            </small>
+                        }
+                      </div>
+
+                      <!-- Nombre de jour restant -->
+                      <div class="form-group">
+                        <label class="form-label">Nb jour restant</label>
+                        <input
+                          type="number"
+                          formControlName="nbjour_restant" id="nbjour_restant"
+                          class="form-input"
+                          placeholder="Entrer le nombre"
+                        />
+                         @if(congeObliForm.controls['nbjour_restant'].invalid && congeObliForm.controls['nbjour_restant'].touched){
+                            <small class="text-danger">
+                                le nombre de jours restant est obligatoire
+                            </small>
+                        }
+                      </div>
+
+                      <!-- BOUTONS -->
+                      <div class="form-actions">
+                        <button class="btn-enregistrer">Modifier</button>
+                        <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal" (click)="removeFocus($event)">Annuler</button>
+
+                      </div>
+
+                    </form>
+                    </div>
+                </div>
+                </div>
+            </div>
+            
+
+                        <!-- Modal avec id unique par année -->
+            <div class="modal fade" [id]="'modal-' + congeobli.id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body">
+                    Voulez-vous vraiment supprimer ? <strong>{{congeobli.matricule}}</strong>
+                    </div>
+                    <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal"  (click)="removeFocus($event)">Annuler</button>
+                    <button type="button" class="btn btn-danger" (click)="deleteCongeObli()">
+                        Supprimer
+                    </button>
+                    </div>
+                </div>
+                </div>
+            </div>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</div>

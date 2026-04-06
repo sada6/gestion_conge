@@ -1,0 +1,62 @@
+<!-- Cette page s'affiche normalement dans le navigateur -->
+<!-- Seul le contenu .attestation-page est imprimé grâce au CSS print -->
+
+<div class="apercu-wrapper">
+
+  <!-- Boutons de contrôle (disparaissent à l'impression) -->
+  <div class="apercu-actions no-print">
+    <button class="btn-imprimer" (click)="imprimer()">
+      <i class="bi bi-printer me-2"></i> Imprimer
+    </button>
+    <button class="btn-retour" (click)="retour()">
+      <i class="bi bi-arrow-left me-2"></i> Retour
+    </button>
+  </div>
+
+  <!-- PAGE ATTESTATION -->
+  <div class="attestation-page" id="attestation-print">
+
+    <!-- EN-TÊTE : Logo -->
+    <div class="att-header">
+      <img src="/cbg.jpg" alt="Logo CBG" class="att-logo" />
+    </div>
+
+    <!-- TITRE -->
+    <div class="att-titre">
+      <h2>ATTESTATION DE CONGE  @if(conge.type!= 'Obligatoire') {
+        <span>DE {{ conge.type | uppercase }} </span>
+      }</h2>
+    </div>
+
+    <!-- RÉFÉRENCE -->
+    <div class="att-ref">
+      <p>N/Réf : CBG/DG/DRH/<strong>{{ conge.matricule }}</strong>/{{ annee }}</p>
+    </div>
+
+    <!-- CORPS -->
+    <div class="att-corps">
+        <p>
+        Nous soussignés, <strong>CBG</strong>, confirmons par la présente que
+        <strong>{{ conge.prenom | uppercase }} {{ conge.nom | uppercase }}</strong>
+        bénéficie d'un congé annuel de <strong>{{ conge.nbjourc }} jours ouvrables</strong>
+        allant du <strong>{{ conge.date_debutc | date:'yyyy/MM/dd' }}</strong> au <strong>{{ conge.date_finc | date:'yyyy/MM/dd' }}</strong>
+        en qualité d'<strong>{{ conge.type | uppercase }}</strong>.
+        Il/Elle reprendra le travail le <strong>{{ conge.date_finc | date:'yyyy/MM/dd' }}</strong>.
+        </p>
+    </div>
+
+    <!-- FOI -->
+    <div class="att-foi">
+      <p>En foi de quoi nous lui délivrons la présente attestation pour faire valoir ce que de droit.</p>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="att-signature">
+      <p>Fait à Kamsar, le {{ dateAujourdhui }}</p>
+      <br/><br/><br>
+      <p>La Direction des Ressources Humaines</p>
+      <div class="signature-space"></div>
+    </div>
+
+  </div>
+</div>

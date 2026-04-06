@@ -1,0 +1,84 @@
+<div class="page-wrapper">
+
+  <!-- EN-TÊTE -->
+  <div class=" mb-3">
+    <h4 class=" mb-0 position-absolute page">
+      <span class="txt-link">Accueil</span>
+      <span class="txt-link"> &gt; </span>
+      <span class="txt-link">Congé Obligatoire</span>
+      <span class="txt-link"> &gt; </span>
+      <span class="txt-link">Enregistrement</span>
+    </h4>
+  </div>
+
+  <!-- BARRE RECHERCHE + FILTRE -->
+  <div class="d-flex justify-content-between align-items-center mb-3 search-bar-row">
+    <div class="search-wrapper">
+      <i class="bi bi-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Recherche" [(ngModel)]="searchTerm" />
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="trier-label">Trier</span>
+      <select class="trier-select" [(ngModel)]="selectedFilter">
+        <option>Tout</option>
+        <option>En congé</option>
+        <option>En service</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="tbs">
+
+    <!-- Header fixe -->
+    <table class="tab">
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>Année</th>
+          <th>Nb jour</th>
+          <th>Nb restant</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+    </table>
+
+    <!-- Body scrollable -->
+<div class="scroll-body">
+      <form [formGroup]="formcongeobli">
+        <table>
+          <!-- 🔹 Ne rendre le tbody que si le FormArray existe et contient des lignes -->
+          <tbody *ngIf="lignes && lignes.length" formArrayName="lignes">
+            <tr *ngFor="let emp of employes| FilterEmployePipePipe:searchTerm:selectedFilter;; let i = index" [formGroupName]="i">
+              <td>{{ emp.matricule }}</td>
+              <td>{{ emp.prenom }}</td>
+              <td>{{ emp.nom }}</td>
+              <td>
+                <input type="text" [value]="anneeEncour.date_debut | date:'yyyy'" readonly>
+              </td>
+              <td>
+                <input type="number" formControlName="nbjour">
+              </td>
+              <td>
+                <input type="number" formControlName="nbjour_restant">
+              </td>
+              <td>
+                  <div class="actions-tdc">
+                    <button class="btn-save" type="button" (click)="saveCongeObli(i, emp.id)">Enregistrer</button>
+                  </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+    </div>
+
+  </div>
+
+
+</div>
+<button class=" quit position-absolute" routerLink="/congeObligatoire/congeObliListe">
+    Quitter
+</button>

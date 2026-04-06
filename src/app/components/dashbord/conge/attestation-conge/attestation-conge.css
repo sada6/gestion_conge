@@ -1,0 +1,176 @@
+/* ================================
+   APERÇU ÉCRAN
+================================ */
+:host {
+  display: block;
+  height: 100%;
+}
+
+.apercu-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: #e2e8f0;
+  min-height: 100%;
+}
+
+/* Boutons contrôle */
+.apercu-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-self: flex-start;
+}
+
+.btn-imprimer {
+  background-color: #1a3a5c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-imprimer:hover { background-color: #0f2a45; }
+
+.btn-retour {
+  background-color: #fff;
+  color: #333;
+  border: 1.5px solid #adb5bd;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-retour:hover { background-color: #f1f5f9; }
+
+/* ================================
+   PAGE ATTESTATION (A4)
+================================ */
+.attestation-page {
+  background: #ffffff;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 20mm 20mm 20mm;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 13pt;
+  color: #000;
+  position: relative;
+}
+
+/* Logo */
+.att-header {
+  margin-bottom: 30px;
+}
+
+.att-logo {
+  height: 100px;
+  width: auto;
+}
+
+/* Titre */
+.att-titre {
+  text-align: center;
+  margin: 30px 0 40px 0;
+}
+
+.att-titre h2 {
+  font-size: 16pt;
+  font-weight: 900;
+  text-decoration: underline;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* Référence */
+.att-ref {
+  margin-bottom: 40px;
+}
+
+.att-ref p {
+  margin: 0;
+  font-size: 12pt;
+}
+
+/* Corps */
+.att-corps {
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.att-corps p {
+  margin: 0;
+  text-align: justify;
+}
+
+/* Foi */
+.att-foi {
+  margin-bottom: 60px;
+}
+
+.att-foi p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Signature */
+.att-signature {
+  text-align: right;
+  margin-top: 40px;
+}
+
+.att-signature p {
+  margin: 0 0 4px 0;
+}
+
+.signature-space {
+  height: 80px;
+}
+
+/* ================================
+   IMPRESSION — masquer tout sauf la page
+================================ */
+@media print {
+  /* Cacher tout le reste de l'app */
+  body > * {
+    display: none !important;
+  }
+
+  /* Afficher uniquement la page attestation */
+  body app-root,
+  body app-root app-dashboard,
+  body app-root app-dashboard .content,
+  body app-root app-dashboard .content .body-content,
+  body app-root app-dashboard .content .body-content app-attestation-conge {
+    display: block !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .apercu-wrapper {
+    padding: 0;
+    background: none;
+  }
+
+  .attestation-page {
+    box-shadow: none;
+    width: 100%;
+    min-height: auto;
+    padding: 15mm;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}

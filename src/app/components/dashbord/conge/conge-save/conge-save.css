@@ -1,0 +1,202 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.breadcrumb-title {
+  font-size: 20px;
+}
+
+/* Carte formulaire */
+.form-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 36px 44px;
+  width: 100%;
+  max-width: 620px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* Groupe champ */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #333;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: #00AEEF;
+}
+
+.form-input::placeholder {
+  color: #adb5bd;
+}
+
+/* Ligne matricule */
+.matricule-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.matricule-row .form-input {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.employe-info {
+  flex: 1;
+  background: #f1f5f9;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.employe-info.found {
+  border-color: #d1d5db;
+}
+
+.employe-nom {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+}
+
+.employe-vide {
+  color: #adb5bd;
+  font-size: 15px;
+}
+
+.statut-badge {
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Ligne double : type congé + nombre jours */
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Select */
+.select-wrapper {
+  position: relative;
+}
+
+.form-select {
+  appearance: auto;
+  cursor: pointer;
+}
+
+/* Date */
+.form-date {
+  cursor: pointer;
+}
+
+/* Checkbox */
+.checkbox-group {
+  justify-content: flex-end;
+  padding-bottom: 4px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  margin-top: auto;
+  padding-bottom: 10px;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #00AEEF;
+  cursor: pointer;
+}
+
+/* Boutons */
+.form-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.btn-enregistrer {
+  background-color: #000;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex: 1;
+}
+
+.btn-enregistrer:hover {
+  background-color: #0f2a45;
+}
+
+.btn-annuler {
+  background-color: #ffffff;
+  color: #333;
+  border: 1.5px solid #adb5bd;
+  border-radius: 8px;
+  padding: 11px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex: 1;
+}
+
+.btn-annuler:hover {
+  background-color: #f1f5f9;
+  border-color: #888;
+}
+
+.page{
+  top: 40px;
+  left: 40px;
+}

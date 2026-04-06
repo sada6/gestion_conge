@@ -1,0 +1,69 @@
+<h4 class="txt-link position-absolute page">Accueil</h4>
+
+<!-- CARDS -->
+<div class="row mt-3 mb-4">
+
+  <div class="col-md-4 mb-3">
+    <div class="card p-3">
+      <h5><i class="bi bi-people me-2 fs-4 ico"></i> Employé</h5>
+      <p class="mb-0">Total : {{totaux?.total_employes || 0}}</p>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card p-3">
+      <h5><i class="bi bi-calendar-x me-2 fs-4 ico"></i> Congé</h5>
+      <p class="mb-0">En cours : {{totaux?.conges_en_cours || 0}}</p>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card p-3">
+      <h5><i class="bi bi-hourglass-split me-2 fs-4 ico"></i> Congé</h5>
+      <p class="mb-0">Expiré : {{totaux?.conges_expires || 0}}</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="tbs">
+  <table class="tab">
+
+    <thead>
+      <tr>
+        <th class="entete">Matricule</th>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Fonction</th>
+        <th>Status</th>
+        <th>Depuis</th>
+      </tr>
+    </thead>
+
+  </table>
+
+  <!-- Tbody séparé pour le scroll -->
+  <div class="scroll-body">
+    <table class="tab">
+      <tbody>
+        @for (emp of tableau; track emp.id) {
+          <tr class="tr">
+            <td class="fs-4">{{ emp.matricule }}</td>
+            <td class="fs-4">{{ emp.prenom }}</td>
+            <td class="fs-4">{{ emp.nom }}</td>
+            <td class="fs-4">{{ emp.fonction }}</td>
+            <td class="fs-4">
+              @if (emp.statutc === 'Expiré') {
+                <span class="badge bg-danger px-3 py-2 rounded-pill">Expiré</span>
+              } @else if (emp.statutc === 'En cours' || emp.statutc === 'En attente') {
+                <span class="badge bg-success px-3 py-2 rounded-pill">{{emp.statutc}}</span>
+              }
+            </td>
+            <td class="fs-4">{{ emp.date_finc | date:'yyyy/mm/dd'}}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
